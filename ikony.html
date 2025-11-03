@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Wszystkie ikony Flaticon - Podgląd</title>
+    <link href="css/flaticon.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 18px;
+            color: #7f8c8d;
+        }
+        
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .icon-item {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .icon-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .icon-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff8c00, #ff6b00);
+        }
+        
+        .icon-item span {
+            font-size: 52px;
+            color: #ff8c00;
+            display: block;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .icon-item:hover span {
+            transform: scale(1.2);
+        }
+        
+        .icon-item p {
+            font-size: 13px;
+            color: #34495e;
+            word-break: break-word;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            outline: none;
+            transition: border-color 0.3s;
+            background: white;
+        }
+        
+        .search-box input:focus {
+            border-color: #ff8c00;
+        }
+        
+        .icon-count {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            color: #7f8c8d;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: 20px auto 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .icon-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .icon-item span {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎨 Galeria ikon Flaticon</h1>
+        <p>Wszystkie dostępne ikony w Twoim projekcie</p>
+    </div>
+    
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Szukaj ikony... (np. email, phone, user)">
+    </div>
+    
+    <div class="icon-count">Znaleziono: <strong id="iconCount">0</strong> ikon</div>
+    
+    <div class="icon-grid" id="iconGrid">
+        <!-- Ikony będą generowane automatycznie przez JavaScript -->
+    </div>
+
+    <script>
+        // Wszystkie ikony z pliku flaticon.css
+        const icons = [
+            "flaticon-placeholder", "flaticon-phone-call", "flaticon-timetable", "flaticon-unlink",
+            "flaticon-play-arrow", "flaticon-money-bag", "flaticon-trophy", "flaticon-magnifying-glass",
+            "flaticon-menu", "flaticon-shopping-cart", "flaticon-settings", "flaticon-share",
+            "flaticon-headphones", "flaticon-garbage", "flaticon-shopping-cart-1", "flaticon-email",
+            "flaticon-message", "flaticon-full-screen", "flaticon-multiply", "flaticon-media-play-symbol",
+            "flaticon-arrow-pointing-to-right", "flaticon-pdf", "flaticon-loupe", "flaticon-menu-1",
+            "flaticon-big-anchor", "flaticon-tick", "flaticon-email-1", "flaticon-placeholder-1",
+            "flaticon-home-page", "flaticon-safe", "flaticon-paper-plane", "flaticon-smartphone",
+            "flaticon-edit", "flaticon-plus-symbol", "flaticon-user", "flaticon-checked",
+            "flaticon-menu-2", "flaticon-search", "flaticon-plus", "flaticon-maps-and-flags",
+            "flaticon-email-2", "flaticon-user-1", "flaticon-tick-1", "flaticon-right-arrow",
+            "flaticon-left-arrow", "flaticon-call", "flaticon-comment", "flaticon-left-quote",
+            "flaticon-blocks-with-angled-cuts", "flaticon-straight-quotes", "flaticon-left-arrow-1",
+            "flaticon-right-arrow-1", "flaticon-down-arrow", "flaticon-user-2", "flaticon-chat-bubble",
+            "flaticon-call-1", "flaticon-quote", "flaticon-quote-1", "flaticon-down-arrow-1",
+            "flaticon-time", "flaticon-play", "flaticon-check", "flaticon-check-1",
+            "flaticon-close", "flaticon-call-2", "flaticon-trash", "flaticon-check-2",
+            "flaticon-send", "flaticon-big-envelope", "flaticon-email-3", "flaticon-play-button",
+            "flaticon-play-1", "flaticon-worldwide", "flaticon-trophy-1", "flaticon-quotation",
+            "flaticon-magnifying-glass-1", "flaticon-avatar", "flaticon-heart", "flaticon-like",
+            "flaticon-back", "flaticon-chat", "flaticon-shopping-bag", "flaticon-cancel",
+            "flaticon-download", "flaticon-next", "flaticon-house", "flaticon-link",
+            "flaticon-padlock", "flaticon-chat-1", "flaticon-envelope", "flaticon-home",
+            "flaticon-placeholder-2", "flaticon-megaphone", "flaticon-eye", "flaticon-play-button-1",
+            "flaticon-padlock-1", "flaticon-planet-earth", "flaticon-chat-2", "flaticon-magnifying-glass-2",
+            "flaticon-quote-2", "flaticon-next-1", "flaticon-menu-3", "flaticon-map",
+            "flaticon-location-pin", "flaticon-web-search-engine", "flaticon-chat-bubbles-with-ellipsis",
+            "flaticon-angle-arrow-pointing-to-right", "flaticon-wall-clock", "flaticon-cart",
+            "flaticon-soccer-cup", "flaticon-badge", "flaticon-conversation", "flaticon-chat-3",
+            "flaticon-pdf-1", "flaticon-clock", "flaticon-pin", "flaticon-menu-4",
+            "flaticon-send-1", "flaticon-next-2", "flaticon-left-arrow-2", "flaticon-long-arrow-pointing-to-the-right",
+            "flaticon-right-arrow-2", "flaticon-up-arrow", "flaticon-quote-3", "flaticon-shopping-bag-1",
+            "flaticon-check-3", "flaticon-double-check", "flaticon-right-arrow-3", "flaticon-squares",
+            "flaticon-list", "flaticon-play-button-2", "flaticon-check-4", "flaticon-cancel-1",
+            "flaticon-shopping-bag-2", "flaticon-bar-chart", "flaticon-checked-1", "flaticon-link-1",
+            "flaticon-mountain", "flaticon-like-1", "flaticon-chart", "flaticon-down-arrow-3",
+            "flaticon-stats", "flaticon-upload", "flaticon-monitor", "flaticon-eye-1",
+            "flaticon-heart-1", "flaticon-reverse", "flaticon-online-course", "flaticon-graduation-cap",
+            "flaticon-graduated", "flaticon-notebook", "flaticon-pencil-and-ruler", "flaticon-graduated-1",
+            "flaticon-clipboard", "flaticon-globe", "flaticon-loupe-1", "flaticon-email-4",
+            "flaticon-piggy-bank", "flaticon-secure-shield", "flaticon-megaphone-1", "flaticon-darts",
+            "flaticon-pulse", "flaticon-portfolio", "flaticon-checked-2", "flaticon-placeholder-3",
+            "flaticon-mobile-phone", "flaticon-smartphone-1", "flaticon-right", "flaticon-briefcase",
+            "flaticon-balance", "flaticon-auction", "flaticon-gdpr", "flaticon-law",
+            "flaticon-trophy-2", "flaticon-crm", "flaticon-customer", "flaticon-support",
+            "flaticon-marketing", "flaticon-legal-paper", "flaticon-law-1", "flaticon-reviews",
+            "flaticon-file", "flaticon-file-1", "flaticon-file-2", "flaticon-contract",
+            "flaticon-umbrella", "flaticon-umbrella-1", "flaticon-group", "flaticon-group-1",
+            "flaticon-search-engine", "flaticon-search-1", "flaticon-car", "flaticon-car-1",
+            "flaticon-car-2", "flaticon-handcuffs", "flaticon-handcuffs-1", "flaticon-save-money",
+            "flaticon-hand", "flaticon-head", "flaticon-injury", "flaticon-lobal", "flaticon-man"
+        ];
+
+        const iconGrid = document.getElementById('iconGrid');
+        const searchInput = document.getElementById('searchInput');
+        const iconCount = document.getElementById('iconCount');
+
+        // Funkcja renderująca ikony
+        function renderIcons(filteredIcons) {
+            iconGrid.innerHTML = '';
+            filteredIcons.forEach(iconClass => {
+                const div = document.createElement('div');
+                div.className = 'icon-item';
+                div.innerHTML = `
+                    <span class="${iconClass}"></span>
+                    <p>${iconClass}</p>
+                `;
+                
+                // Kopiowanie nazwy klasy po kliknięciu
+                div.addEventListener('click', () => {
+                    navigator.clipboard.writeText(iconClass);
+                    alert(`Skopiowano: ${iconClass}`);
+                });
+                
+                iconGrid.appendChild(div);
+            });
+            iconCount.textContent = filteredIcons.length;
+        }
+
+        // Wyszukiwanie
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = icons.filter(icon => 
+                icon.toLowerCase().includes(searchTerm)
+            );
+            renderIcons(filtered);
+        });
+
+        // Inicjalne renderowanie wszystkich ikon
+        renderIcons(icons);
+    </script>
+</body>
+</html>
